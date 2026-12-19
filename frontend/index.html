@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intensity-Based Poisson Hazard Rate Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a href="https://github.com/macro-dx/poisson-hazard-engine" class="brand-wordmark" target="_blank" rel="noopener noreferrer">
+          Poisson Hazard Engine
+        </a>
+        <span class="header-divider" aria-hidden="true">/</span>
+        <span class="header-subtitle">Reduced-form credit intensity &amp; migration</span>
+      </div>
+      <nav class="header-nav" aria-label="Primary links">
+        <a href="https://github.com/macro-dx/poisson-hazard-engine" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="/docs" target="_blank" rel="noopener noreferrer">API Docs</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-workspace">
+    <!-- Collapsible Executive Brief -->
+    <section class="exec-brief" aria-labelledby="exec-brief-heading">
+      <div class="exec-brief-top">
+        <div>
+          <h1 id="exec-brief-heading">Intensity-Based Poisson Hazard Rate Engine</h1>
+          <p class="exec-lead">
+            Modeling stochastic default jump risk, multi-year survival term structures, continuous-time rating migrations, and uncertain debt recovery distributions.
+          </p>
+        </div>
+        <button type="button" id="btn-toggle-brief" class="brief-toggle-btn" aria-expanded="true" aria-controls="exec-brief-grid">
+          Hide brief
+        </button>
+      </div>
+
+      <div id="exec-brief-grid" class="exec-brief-grid">
+        <article class="brief-col">
+          <h2>What this model does</h2>
+          <p>
+            Extracts piecewise-constant and stochastic (Cox-Ingersoll-Ross) hazard intensities across 1Y to 10Y horizons from current corporate credit spreads. Pairs default arrival rates with a continuous-time Markov rating migration generator and seniority-specific Beta recovery distributions.
+          </p>
+        </article>
+
+        <article class="brief-col">
+          <h2>Desk fit &amp; decision value</h2>
+          <p>
+            Used by fixed-income, credit trading, CLO, and counterparty risk teams to price multi-year credit exposure, measure fallen-angel (IG to HY) migration risk, and size Expected Loss alongside 99% tail loss when recovery rates compress in downturns.
+          </p>
+        </article>
+
+        <article class="brief-col">
+          <h2>Acknowledged limitations</h2>
+          <p>
+            Market-implied hazard rates embed liquidity and risk premia alongside pure default risk, so risk-neutral default probabilities typically exceed historical realized defaults. Markov transition matrices also assume time-homogeneous rating dynamics unless stressed for macro regimes.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 1-Click Issuer & Rating Cohort Switcher -->
+    <section class="issuer-console" aria-label="Issuer and rating cohort selection">
+      <div class="console-top">
+        <div class="issuer-identity">
+          <h2 id="entity-heading" class="issuer-title">Loading credit curves...</h2>
+          <p id="entity-meta" class="muted-copy">
+            Selected universe: top 5 holdings by weight across XLP, XLI, and XLB, plus US Corporate rating cohorts (AAA through CCC).
+          </p>
+        </div>
+
+        <div class="mode-wrap">
+          <span class="field-label" id="horizon-label">Horizon</span>
+          <div class="segmented-control" role="radiogroup" aria-labelledby="horizon-label">
+            <label class="segment-option">
+              <input type="radio" name="quick-horizon" value="1" />
+              <span>1Y</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="quick-horizon" value="3" />
+              <span>3Y</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="quick-horizon" value="5" checked />
+              <span>5Y</span>
+            </label>
+            <label class="segment-option">
+              <input type="radio" name="quick-horizon" value="10" />
+              <span>10Y</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="selector-strip">
+        <div class="sector-filter" role="radiogroup" aria-label="Universe group filter">
+          <label class="sector-pill">
+            <input type="radio" name="group-filter" value="ISSUERS" checked />
+            <span>Curated Issuers (15)</span>
+          </label>
+          <label class="sector-pill">
+            <input type="radio" name="group-filter" value="COHORTS" />
+            <span>Rating Cohorts (AAA-CCC)</span>
+          </label>
+          <label class="sector-pill">
+            <input type="radio" name="group-filter" value="XLP" />
+            <span>XLP Staples</span>
+          </label>
+          <label class="sector-pill">
+            <input type="radio" name="group-filter" value="XLI" />
+            <span>XLI Industrials</span>
+          </label>
+          <label class="sector-pill">
+            <input type="radio" name="group-filter" value="XLB" />
+            <span>XLB Materials</span>
+          </label>
+        </div>
+
+        <div id="target-rail" class="ticker-rail" role="radiogroup" aria-label="Select issuer or rating cohort"></div>
+      </div>
+    </section>
+
+    <!-- Row 1: 4 Uniform shadcn/ui Light KPI Cards -->
+    <section class="kpi-grid" aria-label="Key intensity and loss metrics">
+      <article class="kpi-surface">
+        <div class="kpi-top-row">
+          <span id="kpi-pd-label" class="kpi-label">5Y cumulative default prob.</span>
+          <span id="kpi-surv" class="kpi-delta">--</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="kpi-pd" class="kpi-value">--</span>
+          <span id="kpi-cir-pd" class="kpi-sub">--</span>
+        </div>
+        <p id="kpi-rating-foot" class="kpi-footnote">Rating tier: --</p>
+      </article>
+
+      <article class="kpi-surface">
+        <span class="kpi-label">Implied hazard intensity</span>
+        <div class="kpi-value-row">
+          <span id="kpi-hazard" class="kpi-value">--</span>
+          <span id="kpi-oas" class="kpi-sub">--</span>
+        </div>
+        <p id="kpi-spot-hazard" class="kpi-footnote">1Y spot intensity: --</p>
+      </article>
+
+      <article class="kpi-surface">
+        <span id="kpi-mig-label" class="kpi-label">5Y downgrade &amp; fallen-angel risk</span>
+        <div class="kpi-value-row">
+          <span id="kpi-downgrade" class="kpi-value">--</span>
+          <span id="kpi-fallen" class="kpi-sub">--</span>
+        </div>
+        <p id="kpi-upgrade" class="kpi-footnote">Upgrade / stable: --</p>
+      </article>
+
+      <article class="kpi-surface">
+        <span class="kpi-label">Expected &amp; 99% tail loss ($100M)</span>
+        <div class="kpi-value-row">
+          <span id="kpi-el" class="kpi-value">--</span>
+          <span id="kpi-tail" class="kpi-sub">--</span>
+        </div>
+        <p id="kpi-ul" class="kpi-footnote">Unexpected loss / 95% LGD: --</p>
+      </article>
+    </section>
+
+    <!-- Accessible Tabbed Workbench -->
+    <section class="workbench-section" aria-label="Hazard rate analytics workbench">
+      <div class="tablist" role="tablist" aria-label="Analytics views">
+        <button type="button" role="tab" id="tab-overview" aria-selected="true" tabindex="0">
+          Term structure &amp; migration
+        </button>
+        <button type="button" role="tab" id="tab-overrides" aria-selected="false" tabindex="-1">
+          Assumptions &amp; stress overrides
+        </button>
+        <button type="button" role="tab" id="tab-diagnostics" aria-selected="false" tabindex="-1">
+          Calibration &amp; diagnostics
+        </button>
+        <button type="button" role="tab" id="tab-universe" aria-selected="false" tabindex="-1">
+          Universe comparison (15)
+        </button>
+      </div>
+
+      <!-- Panel 1: Charts -->
+      <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview" tabindex="0">
+        <div class="panel-body">
+          <div class="charts-grid">
+            <div class="chart-panel">
+              <div class="panel-header-row">
+                <div>
+                  <h2>Survival &amp; forward hazard term structure</h2>
+                  <p class="muted-copy">Hover across 1Y to 10Y tenors to compare piecewise Poisson vs. stochastic CIR survival curves.</p>
+                </div>
+                <div class="chart-legend" aria-hidden="true">
+                  <span class="legend-item"><i class="swatch swatch-va"></i>Poisson survival</span>
+                  <span class="legend-item"><i class="swatch swatch-dd"></i>Stochastic CIR</span>
+                  <span class="legend-item"><i class="swatch swatch-bar"></i>Fwd hazard (bps)</span>
+                </div>
+              </div>
+              <div id="term-chart" class="chart-canvas" role="img" aria-label="1Y to 10Y survival probability and forward hazard rate chart"></div>
+              <div id="term-readout" class="interactive-readout" aria-live="polite">
+                Hover over any tenor to inspect survival and marginal default probability.
+              </div>
+            </div>
+
+            <div class="chart-panel">
+              <div class="panel-header">
+                <h2 id="migration-title">5Y rating migration &amp; recovery distribution</h2>
+                <p class="muted-copy">Continuous-time Markov state probabilities alongside seniority-calibrated Beta recovery density.</p>
+              </div>
+              <div id="migration-bars" class="migration-bars"></div>
+              <div class="recovery-divider">
+                <h3>Stochastic recovery rate distribution</h3>
+                <div id="recovery-chart" class="recovery-canvas" role="img" aria-label="Beta recovery rate probability density curve"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-strip">
+            <div class="brief-header">
+              <div>
+                <h2>Credit summary brief</h2>
+                <p class="muted-copy">Generates a concise executive summary grounded strictly in the computed outputs above (limited to 2 briefs per visitor).</p>
+              </div>
+              <form id="brief-form" class="brief-controls">
+                <label for="brief-access-code" class="sr-only">Application access code</label>
+                <input
+                  type="password"
+                  id="brief-access-code"
+                  class="access-input"
+                  placeholder="Access code"
+                  autocomplete="off"
+                  required
+                />
+                <button type="submit" id="btn-generate-brief" class="primary-btn">
+                  Generate credit brief
+                </button>
+              </form>
+            </div>
+            <div id="brief-output" class="brief-content" hidden></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Overrides -->
+      <div role="tabpanel" id="panel-overrides" aria-labelledby="tab-overrides" hidden="until-found">
+        <div class="panel-body">
+          <div class="overrides-layout">
+            <div class="sliders-column">
+              <h2>Intensity &amp; recovery stress overrides</h2>
+              <p class="muted-copy">
+                Adjust debt seniority, spread shocks, and stochastic intensity volatility to observe shifts in survival probability, expected loss, and 99% tail loss.
+              </p>
+
+              <div class="control-field">
+                <label for="seniority-select">Debt seniority / recovery regime</label>
+                <select id="seniority-select">
+                  <option value="senior_secured">Senior Secured (52% mean, 22% vol)</option>
+                  <option value="senior_unsecured" selected>Senior Unsecured (38% mean, 22% vol)</option>
+                  <option value="subordinated">Subordinated (24% mean, 18% vol)</option>
+                  <option value="stressed_macro">Stressed Macro Regime (25% mean, 24% vol)</option>
+                </select>
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <label for="slider-shock">Parallel credit spread shock (bps)</label>
+                  <span id="val-shock" class="slider-val">0 bps</span>
+                </div>
+                <input type="range" id="slider-shock" min="-50" max="400" step="10" value="0" aria-valuetext="0 basis points" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <label for="slider-cir-vol">CIR intensity volatility (&sigma;<sub>&lambda;</sub>)</label>
+                  <span id="val-cir-vol" class="slider-val">4.5%</span>
+                </div>
+                <input type="range" id="slider-cir-vol" min="0" max="20" step="0.5" value="4.5" aria-valuetext="4.5 percent" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-label-row">
+                  <label for="slider-horizon">Analysis horizon (T, years)</label>
+                  <span id="val-horizon" class="slider-val">5.0 yr</span>
+                </div>
+                <input type="range" id="slider-horizon" min="1" max="10" step="0.5" value="5" aria-valuetext="5.0 years" />
+              </div>
+
+              <div class="overrides-actions">
+                <button type="button" id="btn-apply-overrides" class="primary-btn">
+                  Recompute curves
+                </button>
+                <button type="button" id="btn-reset-overrides" class="ghost-btn">
+                  Reset defaults
+                </button>
+                <span id="override-status" class="muted-copy" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <aside class="methodology-note">
+              <h2>Model specification</h2>
+              <p class="muted-copy">
+                Survival probabilities follow S(T) = exp(&minus;&int;&lambda;(u)du) with piecewise-constant forward intensities bootstrapped across 1Y to 10Y tenors. Rating migrations are computed via continuous-time matrix exponentiation P(t) = exp(tQ) from an 8-state corporate transition generator.
+              </p>
+              <dl class="spec-list">
+                <div><dt>Beta recovery (&alpha;, &beta;)</dt><dd id="spec-beta">--</dd></div>
+                <div><dt>5th-percentile recovery</dt><dd id="spec-r05">--</dd></div>
+                <div><dt>Vasicek 99% stressed PD</dt><dd id="spec-vpd">--</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 3: Calibration & Diagnostics -->
+      <div role="tabpanel" id="panel-diagnostics" aria-labelledby="tab-diagnostics" hidden="until-found">
+        <div class="panel-body">
+          <h2>Market calibration &amp; benchmark curves</h2>
+          <p class="muted-copy">
+            Current US Corporate option-adjusted spreads by rating tier and Treasury benchmark yields used to calibrate the hazard term structure.
+          </p>
+          <div class="audit-grid">
+            <div class="audit-block">
+              <h3>US Corporate OAS by rating tier (bps)</h3>
+              <dl id="diag-oas-list" class="spec-list"></dl>
+            </div>
+            <div class="audit-block">
+              <h3>Treasury curve &amp; calibration metadata</h3>
+              <dl id="diag-meta-list" class="spec-list"></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 4: Universe Comparison Table -->
+      <div role="tabpanel" id="panel-universe" aria-labelledby="tab-universe" hidden="until-found">
+        <div class="panel-body">
+          <h2>Curated 15-issuer universe comparison</h2>
+          <p class="muted-copy">
+            Sorted from highest to lowest 5Y cumulative default probability. Click any row to load its full intensity and migration profile.
+          </p>
+          <div tabindex="0" role="region" aria-labelledby="universe-table-caption" class="table-wrapper">
+            <table id="universe-table">
+              <caption id="universe-table-caption" class="sr-only">
+                Reduced-form credit comparison across 15 curated XLP, XLI, and XLB issuers
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Issuer</th>
+                  <th scope="col">ETF</th>
+                  <th scope="col">Rating</th>
+                  <th scope="col">OAS (bps)</th>
+                  <th scope="col">Avg hazard</th>
+                  <th scope="col">5Y cum. PD</th>
+                  <th scope="col">Fallen angel</th>
+                  <th scope="col">Expected loss</th>
+                  <th scope="col">99% tail loss</th>
+                </tr>
+              </thead>
+              <tbody id="universe-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Fernando Nu&ntilde;o, CFA &middot; Reduced-Form Credit Research</span>
+      <span id="footer-timestamp" class="muted-copy">Snapshot updated: --</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+{
+  "run_id": "fe089b35-3d4c-4130-a280-bed9a42c3d28",
+  "generated_at": "2026-12-19T23:48:33.406227+00:00",
+  "entity": {
+    "id": "KO",
+    "kind": "issuer",
+    "name": "The Coca-Cola Company",
+    "etf": "XLP",
+    "sector": "Consumer Staples",
+    "rating": "A",
+    "tier_oas_bps": 82.0,
+    "issuer_oas_bps": 74.0,
+    "spread_basis_bps": -8.0
+  },
+  "summary": {
+    "horizon_years": 5.0,
+    "spot_hazard_bps": 74.0,
+    "avg_hazard_bps": 119.4,
+    "fair_par_spread_bps": 74.0,
+    "poisson_survival_pct": 94.207,
+    "poisson_cum_pd_pct": 5.793,
+    "cir_survival_pct": 93.836,
+    "cir_cum_pd_pct": 6.164,
+    "expected_recovery_pct": 38.0,
+    "lgd_95_pct": 93.8,
+    "expected_loss_m": 3.592,
+    "unexpected_loss_m": 15.422,
+    "tail_loss_99_m": 25.89,
+    "vasicek_pd_99_pct": 27.6
+  },
+  "term_structure": [
+    {
+      "tenor_years": 1.0,
+      "oas_bps": 45.9,
+      "forward_hazard_bps": 74.0,
+      "poisson_survival_pct": 99.263,
+      "poisson_cum_pd_pct": 0.737,
+      "cir_survival_pct": 99.106,
+      "cir_cum_pd_pct": 0.894,
+      "marginal_pd_pct": 0.737
+    },
+    {
+      "tenor_years": 2.0,
+      "oas_bps": 55.5,
+      "forward_hazard_bps": 105.0,
+      "poisson_survival_pct": 98.226,
+      "poisson_cum_pd_pct": 1.774,
+      "cir_survival_pct": 97.973,
+      "cir_cum_pd_pct": 2.027,
+      "marginal_pd_pct": 1.037
+    },
+    {
+      "tenor_years": 3.0,
+      "oas_bps": 63.6,
+      "forward_hazard_bps": 128.9,
+      "poisson_survival_pct": 96.968,
+      "poisson_cum_pd_pct": 3.032,
+      "cir_survival_pct": 96.681,
+      "cir_cum_pd_pct": 3.319,
+      "marginal_pd_pct": 1.258
+    },
+    {
+      "tenor_years": 5.0,
+      "oas_bps": 74.0,
+      "forward_hazard_bps": 144.4,
+      "poisson_survival_pct": 94.207,
+      "poisson_cum_pd_pct": 5.793,
+      "cir_survival_pct": 93.836,
+      "cir_cum_pd_pct": 6.164,
+      "marginal_pd_pct": 2.761
+    },
+    {
+      "tenor_years": 7.0,
+      "oas_bps": 82.9,
+      "forward_hazard_bps": 169.5,
+      "poisson_survival_pct": 91.067,
+      "poisson_cum_pd_pct": 8.933,
+      "cir_survival_pct": 90.846,
+      "cir_cum_pd_pct": 9.154,
+      "marginal_pd_pct": 3.14
+    },
+    {
+      "tenor_years": 10.0,
+      "oas_bps": 91.8,
+      "forward_hazard_bps": 181.4,
+      "poisson_survival_pct": 86.243,
+      "poisson_cum_pd_pct": 13.757,
+      "cir_survival_pct": 86.357,
+      "cir_cum_pd_pct": 13.643,
+      "marginal_pd_pct": 4.824
+    }
+  ],
+  "migration": {
+    "initial_rating": "A",
+    "horizon_years": 5.0,
+    "upgrade_pct": 8.48,
+    "stable_pct": 66.4,
+    "downgrade_pct": 25.12,
+    "fallen_angel_pct": 6.89,
+    "rising_star_pct": 0.0,
+    "markov_default_pct": 0.65,
+    "distribution": [
+      {
+        "rating": "AAA",
+        "probability_pct": 0.444
+      },
+      {
+        "rating": "AA",
+        "probability_pct": 8.041
+      },
+      {
+        "rating": "A",
+        "probability_pct": 66.399
+      },
+      {
+        "rating": "BBB",
+        "probability_pct": 18.229
+      },
+      {
+        "rating": "BB",
+        "probability_pct": 4.156
+      },
+      {
+        "rating": "B",
+        "probability_pct": 1.866
+      },
+      {
+        "rating": "CCC",
+        "probability_pct": 0.216
+      },
+      {
+        "rating": "D",
+        "probability_pct": 0.65
+      }
+    ]
+  },
+  "recovery": {
+    "seniority": "senior_unsecured",
+    "mean_pct": 38.0,
+    "vol_pct": 22.0,
+    "beta_alpha": 1.47,
+    "beta_beta": 2.398,
+    "p05_recovery_pct": 6.2,
+    "curve": [
+      {
+        "recovery_pct": 2.0,
+        "density": 0.7176
+      },
+      {
+        "recovery_pct": 4.4,
+        "density": 1.0039
+      },
+      {
+        "recovery_pct": 6.8,
+        "density": 1.1886
+      },
+      {
+        "recovery_pct": 9.2,
+        "density": 1.3209
+      },
+      {
+        "recovery_pct": 11.6,
+        "density": 1.4187
+      },
+      {
+        "recovery_pct": 14.0,
+        "density": 1.4913
+      },
+      {
+        "recovery_pct": 16.4,
+        "density": 1.544
+      },
+      {
+        "recovery_pct": 18.8,
+        "density": 1.5806
+      },
+      {
+        "recovery_pct": 21.2,
+        "density": 1.6037
+      },
+      {
+        "recovery_pct": 23.6,
+        "density": 1.6152
+      },
+      {
+        "recovery_pct": 26.0,
+        "density": 1.6166
+      },
+      {
+        "recovery_pct": 28.4,
+        "density": 1.6091
+      },
+      {
+        "recovery_pct": 30.8,
+        "density": 1.5938
+      },
+      {
+        "recovery_pct": 33.2,
+        "density": 1.5715
+      },
+      {
+        "recovery_pct": 35.6,
+        "density": 1.5429
+      },
+      {
+        "recovery_pct": 38.0,
+        "density": 1.5087
+      },
+      {
+        "recovery_pct": 40.4,
+        "density": 1.4693
+      },
+      {
+        "recovery_pct": 42.8,
+        "density": 1.4254
+      },
+      {
+        "recovery_pct": 45.2,
+        "density": 1.3774
+      },
+      {
+        "recovery_pct": 47.6,
+        "density": 1.3256
+      },
+      {
+        "recovery_pct": 50.0,
+        "density": 1.2705
+      },
+      {
+        "recovery_pct": 52.4,
+        "density": 1.2125
+      },
+      {
+        "recovery_pct": 54.8,
+        "density": 1.1519
+      },
+      {
+        "recovery_pct": 57.2,
+        "density": 1.089
+      },
+      {
+        "recovery_pct": 59.6,
+        "density": 1.0242
+      },
+      {
+        "recovery_pct": 62.0,
+        "density": 0.9577
+      },
+      {
+        "recovery_pct": 64.4,
+        "density": 0.89
+      },
+      {
+        "recovery_pct": 66.8,
+        "density": 0.8212
+      },
+      {
+        "recovery_pct": 69.2,
+        "density": 0.7518
+      },
+      {
+        "recovery_pct": 71.6,
+        "density": 0.682
+      },
+      {
+        "recovery_pct": 74.0,
+        "density": 0.6123
+      },
+      {
+        "recovery_pct": 76.4,
+        "density": 0.5428
+      },
+      {
+        "recovery_pct": 78.8,
+        "density": 0.4741
+      },
+      {
+        "recovery_pct": 81.2,
+        "density": 0.4065
+      },
+      {
+        "recovery_pct": 83.6,
+        "density": 0.3404
+      },
+      {
+        "recovery_pct": 86.0,
+        "density": 0.2765
+      },
+      {
+        "recovery_pct": 88.4,
+        "density": 0.2154
+      },
+      {
+        "recovery_pct": 90.8,
+        "density": 0.1577
+      },
+      {
+        "recovery_pct": 93.2,
+        "density": 0.1046
+      },
+      {
+        "recovery_pct": 95.6,
+        "density": 0.0576
+      },
+      {
+        "recovery_pct": 98.0,
+        "density": 0.0194
+      }
+    ]
+  },
+  "market_context": {
+    "source": "FRED_ICE_BOFA_OAS",
+    "as_of_date": "2026-12-17",
+    "treasury_pct": {
+      "1Y": 4.73,
+      "2Y": 4.81,
+      "5Y": 4.82,
+      "10Y": 4.99
+    },
+    "all_tier_oas_bps": {
+      "AAA": 48.0,
+      "AA": 70.0,
+      "A": 82.0,
+      "BBB": 125.0,
+      "BB": 222.0,
+      "B": 416.0,
+      "CCC": 1354.0
+    }
+  },
+  "params": {
+    "horizon_years": 5.0,
+    "seniority": "senior_unsecured",
+    "recovery_mean": 0.38,
+    "recovery_vol": 0.22,
+    "spread_shock_bps": 0.0,
+    "cir_kappa": 0.35,
+    "cir_vol": 0.045,
+    "exposure_m": 100.0
+  }
+}

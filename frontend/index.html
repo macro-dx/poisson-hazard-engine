@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="./styles.css" />
@@ -16,11 +16,15 @@
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-group">
-        <a href="https://github.com/macro-dx/poisson-hazard-engine" class="brand-wordmark" target="_blank" rel="noopener noreferrer">
-          Poisson Hazard Engine
+        <a href="https://fernandonuno.com" class="brand-wordmark">
+          Fernando Nuno, CFA
         </a>
-        <span class="header-divider" aria-hidden="true">/</span>
-        <span class="header-subtitle">Reduced-form credit intensity &amp; migration</span>
+        <span class="header-divider" aria-hidden="true">|</span>
+        <nav class="suite-switcher" aria-label="Credit risk suite models">
+          <a href="../merton-kmv/index.html" class="suite-link">Merton &amp; KMV</a>
+          <a href="../poisson-hazard/index.html" class="suite-link is-active" aria-current="page">Poisson Hazard</a>
+          <a href="../cds-options/index.html" class="suite-link">CDS &amp; Options</a>
+        </nav>
       </div>
       <nav class="header-nav" aria-label="Primary links">
         <a href="https://github.com/macro-dx/poisson-hazard-engine" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -40,7 +44,10 @@
           </p>
         </div>
         <button type="button" id="btn-toggle-brief" class="brief-toggle-btn" aria-expanded="true" aria-controls="exec-brief-grid">
-          Hide brief
+          <span>Model brief</span>
+          <svg class="brief-chevron is-open" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"></path>
+          </svg>
         </button>
       </div>
 
@@ -79,8 +86,7 @@
         </div>
 
         <div class="mode-wrap">
-          <span class="field-label" id="horizon-label">Horizon</span>
-          <div class="segmented-control" role="radiogroup" aria-labelledby="horizon-label">
+          <div class="segmented-control" role="radiogroup" aria-label="Analysis horizon">
             <label class="segment-option">
               <input type="radio" name="quick-horizon" value="1" />
               <span>1Y</span>
@@ -102,27 +108,34 @@
       </div>
 
       <div class="selector-strip">
-        <div class="sector-filter" role="radiogroup" aria-label="Universe group filter">
-          <label class="sector-pill">
-            <input type="radio" name="group-filter" value="ISSUERS" checked />
-            <span>Curated Issuers (15)</span>
-          </label>
-          <label class="sector-pill">
-            <input type="radio" name="group-filter" value="COHORTS" />
-            <span>Rating Cohorts (AAA-CCC)</span>
-          </label>
-          <label class="sector-pill">
-            <input type="radio" name="group-filter" value="XLP" />
-            <span>XLP Staples</span>
-          </label>
-          <label class="sector-pill">
-            <input type="radio" name="group-filter" value="XLI" />
-            <span>XLI Industrials</span>
-          </label>
-          <label class="sector-pill">
-            <input type="radio" name="group-filter" value="XLB" />
-            <span>XLB Materials</span>
-          </label>
+        <div class="selector-top-bar">
+          <div class="sector-filter" role="radiogroup" aria-label="Universe group filter">
+            <label class="sector-pill">
+              <input type="radio" name="group-filter" value="ISSUERS" checked />
+              <span>Curated Issuers (15)</span>
+            </label>
+            <label class="sector-pill">
+              <input type="radio" name="group-filter" value="COHORTS" />
+              <span>Rating Cohorts (AAA-CCC)</span>
+            </label>
+            <label class="sector-pill">
+              <input type="radio" name="group-filter" value="XLP" />
+              <span>XLP Staples</span>
+            </label>
+            <label class="sector-pill">
+              <input type="radio" name="group-filter" value="XLI" />
+              <span>XLI Industrials</span>
+            </label>
+            <label class="sector-pill">
+              <input type="radio" name="group-filter" value="XLB" />
+              <span>XLB Materials</span>
+            </label>
+          </div>
+          <div class="dot-legend" aria-hidden="true">
+            <span><i class="risk-dot dot-warn"></i>&gt;9% PD</span>
+            <span><i class="risk-dot dot-mid"></i>6–9% PD</span>
+            <span><i class="risk-dot dot-safe"></i>&lt;6% PD</span>
+          </div>
         </div>
 
         <div id="target-rail" class="ticker-rail" role="radiogroup" aria-label="Select issuer or rating cohort"></div>
@@ -141,6 +154,7 @@
           <span id="kpi-cir-pd" class="kpi-sub">--</span>
         </div>
         <p id="kpi-rating-foot" class="kpi-footnote">Rating tier: --</p>
+        <p id="kpi-rel-context" class="kpi-rel-line">vs. tier OAS: --</p>
       </article>
 
       <article class="kpi-surface">

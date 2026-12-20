@@ -23,6 +23,7 @@ const els = {
   kpiSurv: document.getElementById("kpi-surv"),
   kpiCirPd: document.getElementById("kpi-cir-pd"),
   kpiRatingFoot: document.getElementById("kpi-rating-foot"),
+  kpiRelContext: document.getElementById("kpi-rel-context"),
   kpiHazard: document.getElementById("kpi-hazard"),
   kpiOas: document.getElementById("kpi-oas"),
   kpiSpotHazard: document.getElementById("kpi-spot-hazard"),
@@ -147,17 +148,22 @@ function setupSliders() {
 }
 
 function setupEvents() {
-  els.btnToggleBrief.addEventListener("click", () => {
-    const isHidden = els.execBriefGrid.hasAttribute("hidden");
-    if (isHidden) {
+  const chev = els.btnToggleBrief.querySelector(".brief-chevron");
+  function setBriefOpen(open) {
+    if (open) {
       els.execBriefGrid.removeAttribute("hidden");
-      els.btnToggleBrief.textContent = "Hide brief";
-      els.btnToggleBrief.setAttribute("aria-expanded", "true");
     } else {
       els.execBriefGrid.setAttribute("hidden", "");
-      els.btnToggleBrief.textContent = "Show executive brief";
-      els.btnToggleBrief.setAttribute("aria-expanded", "false");
     }
+    if (chev) chev.classList.toggle("is-open", open);
+    els.btnToggleBrief.setAttribute("aria-expanded", String(open));
+    try { sessionStorage.setItem("credit_suite_brief_open", open ? "1" : "0"); } catch {}
+  }
+  try {
+    if (sessionStorage.getItem("credit_suite_brief_open") === "0") setBriefOpen(false);
+  } catch {}
+  els.btnToggleBrief.addEventListener("click", () => {
+    setBriefOpen(els.execBriefGrid.hasAttribute("hidden"));
   });
 
   els.groupRadios.forEach((radio) => {
@@ -206,7 +212,8 @@ function renderTargetRail(group) {
   if (group === "COHORTS") {
     items = state.summary.cohorts.map((c) => ({
       id: c.id,
-      sub: `${c.oas_bps.toFixed(0)} bps`,
+      sub: `${c.oas_bps.toFixed(0)}bp`,
+      pd: c.poisson_cum_pd_pct,
     }));
   } else {
     items = state.summary.issuers
@@ -214,7 +221,8 @@ function renderTargetRail(group) {
       .sort((a, b) => b.poisson_cum_pd_pct - a.poisson_cum_pd_pct)
       .map((i) => ({
         id: i.id,
-        sub: `${i.rating} · ${i.oas_bps.toFixed(0)}bp`,
+        sub: `${i.poisson_cum_pd_pct.toFixed(1)}%`,
+        pd: i.poisson_cum_pd_pct,
       }));
   }
 
@@ -223,9 +231,10 @@ function renderTargetRail(group) {
     const label = document.createElement("label");
     label.className = "ticker-choice";
     const checked = item.id === state.currentTarget ? "checked" : "";
+    const dotCls = item.pd > 9 ? "dot-warn" : item.pd >= 6 ? "dot-mid" : "dot-safe";
     label.innerHTML = `
       <input type="radio" name="target-choice" value="${escapeHtml(item.id)}" ${checked} />
-      <span>${escapeHtml(item.id)} <small>${escapeHtml(item.sub)}</small></span>
+      <span>${escapeHtml(item.id)} <small>${escapeHtml(item.sub)}<i class="risk-dot ${dotCls}"></i></small></span>
     `;
     const input = label.querySelector("input");
     input.addEventListener("change", () => {
@@ -339,11 +348,13 @@ function renderAll(data) {
   const { entity, summary, term_structure, migration, recovery, market_context } = data;
   const H = summary.horizon_years;
 
-  els.heading.textContent =
-    entity.kind === "issuer" ? `${entity.name} (${entity.id})` : entity.name;
-  els.meta.textContent = `${entity.sector} | Senior Unsecured Rating: ${entity.rating} | Calibrated OAS: ${entity.issuer_oas_bps.toFixed(
+  els.heading.innerHTML =
+    entity.kind === "issuer"
+      ? `${escapeHtml(entity.name)} <span class="font-quant" style="font-size:0.84em;color:var(--ink-muted);font-weight:600;">(${escapeHtml(entity.id)})</span>`
+      : escapeHtml(entity.name);
+  els.meta.innerHTML = `${escapeHtml(entity.sector)} &middot; Rating <span class="font-quant" style="color:var(--ink);">${escapeHtml(entity.rating)}</span> &middot; OAS <span class="font-quant" style="color:var(--ink);">${entity.issuer_oas_bps.toFixed(
     1
-  )} bps | Benchmark date: ${market_context.as_of_date || "Latest"}`;
+  )} bps</span> &middot; Benchmark ${escapeHtml(market_context.as_of_date || "Latest")}`;
 
   // KPIs
   els.kpiPdLabel.textContent = `${H}Y cumulative default prob.`;
@@ -351,6 +362,14 @@ function renderAll(data) {
   els.kpiSurv.textContent = `${summary.poisson_survival_pct.toFixed(2)}% surv`;
   els.kpiCirPd.textContent = `CIR ${summary.cir_cum_pd_pct.toFixed(2)}%`;
   els.kpiRatingFoot.textContent = `Rating tier: ${entity.rating} (${recovery.seniority.replace("_", " ")})`;
+  if (els.kpiRelContext) {
+    const b = entity.spread_basis_bps || 0;
+    const bSign = b >= 0 ? "+" : "\u2212";
+    els.kpiRelContext.innerHTML =
+      entity.kind === "issuer"
+        ? `vs. ${escapeHtml(entity.rating)} tier OAS <span class="font-quant" style="color:var(--ink);font-weight:600;">${entity.tier_oas_bps.toFixed(0)}bp</span> (${bSign}${Math.abs(b).toFixed(0)}bp)`
+        : `US Corporate ${escapeHtml(entity.rating)} benchmark cohort`;
+  }
 
   els.kpiHazard.textContent = `${summary.avg_hazard_bps.toFixed(1)} bps/yr`;
   els.kpiOas.textContent = `${summary.fair_par_spread_bps.toFixed(0)} bps par`;

@@ -1,6 +1,6 @@
 {
-  "run_id": "8d8b02d1-1e66-41ad-9f0c-81b154c1e6c2",
-  "generated_at": "2026-12-23T02:56:11.904794+00:00",
+  "run_id": "996e02c9-b943-4f43-84bb-87a517de776d",
+  "generated_at": "2026-12-24T02:56:06.204807+00:00",
   "entity": {
     "id": "COST",
     "kind": "issuer",
@@ -310,21 +310,21 @@
   },
   "market_context": {
     "source": "FRED_ICE_BOFA_OAS",
-    "as_of_date": "2026-12-21",
+    "as_of_date": "2026-12-22",
     "treasury_pct": {
-      "1Y": 4.76,
-      "2Y": 4.86,
+      "1Y": 4.74,
+      "2Y": 4.85,
       "5Y": 4.86,
       "10Y": 5.02
     },
     "all_tier_oas_bps": {
-      "AAA": 47.0,
+      "AAA": 48.0,
       "AA": 68.0,
       "A": 80.0,
-      "BBB": 121.0,
-      "BB": 210.0,
+      "BBB": 122.0,
+      "BB": 211.0,
       "B": 399.0,
-      "CCC": 1342.0
+      "CCC": 1341.0
     }
   },
   "params": {

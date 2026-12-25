@@ -1,6 +1,6 @@
 {
-  "run_id": "1c9296f7-28cb-4f21-90a4-5219370cceaa",
-  "generated_at": "2026-12-24T02:56:06.247674+00:00",
+  "run_id": "3c5ce8b6-b6f6-4eca-a60a-037b173db679",
+  "generated_at": "2026-12-25T02:46:47.763435+00:00",
   "entity": {
     "id": "CAT",
     "kind": "issuer",
@@ -310,7 +310,7 @@
   },
   "market_context": {
     "source": "FRED_ICE_BOFA_OAS",
-    "as_of_date": "2026-12-22",
+    "as_of_date": "2026-12-23",
     "treasury_pct": {
       "1Y": 4.74,
       "2Y": 4.85,
@@ -318,13 +318,13 @@
       "10Y": 5.02
     },
     "all_tier_oas_bps": {
-      "AAA": 48.0,
+      "AAA": 47.0,
       "AA": 68.0,
       "A": 80.0,
-      "BBB": 122.0,
-      "BB": 211.0,
-      "B": 399.0,
-      "CCC": 1341.0
+      "BBB": 121.0,
+      "BB": 208.0,
+      "B": 396.0,
+      "CCC": 1332.0
     }
   },
   "params": {

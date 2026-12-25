@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-24T02:56:06.349041+00:00",
+  "generated_at": "2026-12-25T02:46:47.866009+00:00",
   "source": "FRED_ICE_BOFA_OAS",
   "issuers": [
     {
@@ -98,14 +98,14 @@
       "etf": "XLI",
       "sector": "Industrials",
       "rating": "BBB",
-      "oas_bps": 116.0,
-      "avg_hazard_bps": 187.1,
-      "poisson_cum_pd_pct": 8.931,
-      "cir_cum_pd_pct": 9.382,
+      "oas_bps": 115.0,
+      "avg_hazard_bps": 185.5,
+      "poisson_cum_pd_pct": 8.857,
+      "cir_cum_pd_pct": 9.305,
       "downgrade_pct": 23.55,
       "fallen_angel_pct": 23.55,
-      "expected_loss_m": 5.537,
-      "tail_loss_99_m": 34.4
+      "expected_loss_m": 5.491,
+      "tail_loss_99_m": 34.22
     },
     {
       "id": "CAT",
@@ -173,14 +173,14 @@
       "etf": "XLB",
       "sector": "Materials",
       "rating": "BBB",
-      "oas_bps": 132.0,
-      "avg_hazard_bps": 212.9,
-      "poisson_cum_pd_pct": 10.098,
-      "cir_cum_pd_pct": 10.605,
+      "oas_bps": 131.0,
+      "avg_hazard_bps": 211.3,
+      "poisson_cum_pd_pct": 10.026,
+      "cir_cum_pd_pct": 10.529,
       "downgrade_pct": 23.55,
       "fallen_angel_pct": 23.55,
-      "expected_loss_m": 6.261,
-      "tail_loss_99_m": 37.17
+      "expected_loss_m": 6.216,
+      "tail_loss_99_m": 37.0
     },
     {
       "id": "VMC",
@@ -188,14 +188,14 @@
       "etf": "XLB",
       "sector": "Materials",
       "rating": "BBB",
-      "oas_bps": 134.0,
-      "avg_hazard_bps": 216.1,
-      "poisson_cum_pd_pct": 10.243,
-      "cir_cum_pd_pct": 10.756,
+      "oas_bps": 133.0,
+      "avg_hazard_bps": 214.5,
+      "poisson_cum_pd_pct": 10.171,
+      "cir_cum_pd_pct": 10.68,
       "downgrade_pct": 23.55,
       "fallen_angel_pct": 23.55,
-      "expected_loss_m": 6.351,
-      "tail_loss_99_m": 37.5
+      "expected_loss_m": 6.306,
+      "tail_loss_99_m": 37.33
     },
     {
       "id": "ECL",
@@ -218,14 +218,14 @@
       "etf": "XLB",
       "sector": "Materials",
       "rating": "BBB",
-      "oas_bps": 136.0,
-      "avg_hazard_bps": 219.4,
-      "poisson_cum_pd_pct": 10.388,
-      "cir_cum_pd_pct": 10.908,
+      "oas_bps": 135.0,
+      "avg_hazard_bps": 217.7,
+      "poisson_cum_pd_pct": 10.315,
+      "cir_cum_pd_pct": 10.832,
       "downgrade_pct": 23.55,
       "fallen_angel_pct": 23.55,
-      "expected_loss_m": 6.44,
-      "tail_loss_99_m": 37.82
+      "expected_loss_m": 6.396,
+      "tail_loss_99_m": 37.66
     }
   ],
   "cohorts": [
@@ -233,14 +233,14 @@
       "id": "AAA",
       "name": "US Corporate AAA Cohort",
       "rating": "AAA",
-      "oas_bps": 48.0,
-      "avg_hazard_bps": 77.4,
-      "poisson_cum_pd_pct": 3.797,
-      "cir_cum_pd_pct": 4.085,
+      "oas_bps": 47.0,
+      "avg_hazard_bps": 75.8,
+      "poisson_cum_pd_pct": 3.719,
+      "cir_cum_pd_pct": 4.002,
       "downgrade_pct": 37.85,
       "fallen_angel_pct": 0.85,
-      "expected_loss_m": 2.354,
-      "tail_loss_99_m": 19.31
+      "expected_loss_m": 2.306,
+      "tail_loss_99_m": 19.03
     },
     {
       "id": "AA",
@@ -272,53 +272,53 @@
       "id": "BBB",
       "name": "US Corporate BBB Cohort",
       "rating": "BBB",
-      "oas_bps": 122.0,
-      "avg_hazard_bps": 196.8,
-      "poisson_cum_pd_pct": 9.37,
-      "cir_cum_pd_pct": 9.842,
+      "oas_bps": 121.0,
+      "avg_hazard_bps": 195.2,
+      "poisson_cum_pd_pct": 9.297,
+      "cir_cum_pd_pct": 9.766,
       "downgrade_pct": 23.55,
       "fallen_angel_pct": 23.55,
-      "expected_loss_m": 5.81,
-      "tail_loss_99_m": 35.47
+      "expected_loss_m": 5.764,
+      "tail_loss_99_m": 35.29
     },
     {
       "id": "BB",
       "name": "US Corporate BB Cohort",
       "rating": "BB",
-      "oas_bps": 211.0,
-      "avg_hazard_bps": 340.3,
-      "poisson_cum_pd_pct": 15.647,
-      "cir_cum_pd_pct": 15.899,
+      "oas_bps": 208.0,
+      "avg_hazard_bps": 335.5,
+      "poisson_cum_pd_pct": 15.443,
+      "cir_cum_pd_pct": 15.692,
       "downgrade_pct": 33.82,
       "fallen_angel_pct": 0.0,
-      "expected_loss_m": 9.701,
-      "tail_loss_99_m": 48.22
+      "expected_loss_m": 9.575,
+      "tail_loss_99_m": 47.86
     },
     {
       "id": "B",
       "name": "US Corporate B Cohort",
       "rating": "B",
-      "oas_bps": 399.0,
-      "avg_hazard_bps": 643.5,
-      "poisson_cum_pd_pct": 27.514,
-      "cir_cum_pd_pct": 27.577,
+      "oas_bps": 396.0,
+      "avg_hazard_bps": 638.7,
+      "poisson_cum_pd_pct": 27.338,
+      "cir_cum_pd_pct": 27.401,
       "downgrade_pct": 31.33,
       "fallen_angel_pct": 0.0,
-      "expected_loss_m": 17.059,
-      "tail_loss_99_m": 64.72
+      "expected_loss_m": 16.95,
+      "tail_loss_99_m": 64.53
     },
     {
       "id": "CCC",
       "name": "US Corporate CCC Cohort",
       "rating": "CCC",
-      "oas_bps": 1341.0,
-      "avg_hazard_bps": 2162.9,
-      "poisson_cum_pd_pct": 66.09,
-      "cir_cum_pd_pct": 66.068,
+      "oas_bps": 1332.0,
+      "avg_hazard_bps": 2148.4,
+      "poisson_cum_pd_pct": 65.843,
+      "cir_cum_pd_pct": 65.821,
       "downgrade_pct": 54.13,
       "fallen_angel_pct": 0.0,
-      "expected_loss_m": 40.976,
-      "tail_loss_99_m": 88.96
+      "expected_loss_m": 40.822,
+      "tail_loss_99_m": 88.88
     }
   ]
 }

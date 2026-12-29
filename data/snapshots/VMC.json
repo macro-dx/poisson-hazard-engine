@@ -1,6 +1,6 @@
 {
-  "run_id": "1b93bab0-62fa-46ab-9ab5-b9b4dbd8da3d",
-  "generated_at": "2026-12-26T02:39:09.576253+00:00",
+  "run_id": "a7308fe6-9ff4-412e-b126-33571223354f",
+  "generated_at": "2026-12-29T04:25:42.439253+00:00",
   "entity": {
     "id": "VMC",
     "kind": "issuer",
@@ -310,21 +310,21 @@
   },
   "market_context": {
     "source": "FRED_ICE_BOFA_OAS",
-    "as_of_date": "2026-12-23",
+    "as_of_date": "2026-12-24",
     "treasury_pct": {
-      "1Y": 4.74,
+      "1Y": 4.77,
       "2Y": 4.85,
       "5Y": 4.86,
-      "10Y": 5.02
+      "10Y": 5.04
     },
     "all_tier_oas_bps": {
-      "AAA": 47.0,
-      "AA": 68.0,
-      "A": 80.0,
+      "AAA": 46.0,
+      "AA": 67.0,
+      "A": 79.0,
       "BBB": 121.0,
-      "BB": 208.0,
-      "B": 396.0,
-      "CCC": 1332.0
+      "BB": 206.0,
+      "B": 394.0,
+      "CCC": 1336.0
     }
   },
   "params": {

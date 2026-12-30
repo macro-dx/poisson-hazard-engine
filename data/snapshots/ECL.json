@@ -1,6 +1,6 @@
 {
-  "run_id": "145e67e9-6145-4b7f-8f60-b4703f992353",
-  "generated_at": "2026-12-29T04:25:42.446434+00:00",
+  "run_id": "4e7bb8ea-570a-4b94-aadf-a93273df0a71",
+  "generated_at": "2026-12-30T03:00:53.141701+00:00",
   "entity": {
     "id": "ECL",
     "kind": "issuer",
@@ -310,21 +310,21 @@
   },
   "market_context": {
     "source": "FRED_ICE_BOFA_OAS",
-    "as_of_date": "2026-12-24",
+    "as_of_date": "2026-12-28",
     "treasury_pct": {
-      "1Y": 4.77,
+      "1Y": 4.75,
       "2Y": 4.85,
-      "5Y": 4.86,
+      "5Y": 4.87,
       "10Y": 5.04
     },
     "all_tier_oas_bps": {
       "AAA": 46.0,
-      "AA": 67.0,
+      "AA": 68.0,
       "A": 79.0,
       "BBB": 121.0,
-      "BB": 206.0,
-      "B": 394.0,
-      "CCC": 1336.0
+      "BB": 205.0,
+      "B": 393.0,
+      "CCC": 1339.0
     }
   },
   "params": {

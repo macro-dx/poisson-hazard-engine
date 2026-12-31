@@ -1,6 +1,6 @@
 {
-  "run_id": "bae3ba97-f4c0-46c8-ba56-6d51a082a836",
-  "generated_at": "2026-12-30T03:00:53.166477+00:00",
+  "run_id": "be95d28c-d3e9-485a-b205-f1687c18d30a",
+  "generated_at": "2026-12-31T03:05:31.837148+00:00",
   "entity": {
     "id": "AA",
     "kind": "cohort",
@@ -8,86 +8,86 @@
     "etf": "COHORT",
     "sector": "Investment Grade",
     "rating": "AA",
-    "tier_oas_bps": 68.0,
-    "issuer_oas_bps": 68.0,
+    "tier_oas_bps": 67.0,
+    "issuer_oas_bps": 67.0,
     "spread_basis_bps": 0.0
   },
   "summary": {
     "horizon_years": 5.0,
-    "spot_hazard_bps": 63.6,
-    "avg_hazard_bps": 109.7,
-    "fair_par_spread_bps": 68.0,
-    "poisson_survival_pct": 94.664,
-    "poisson_cum_pd_pct": 5.336,
-    "cir_survival_pct": 94.296,
-    "cir_cum_pd_pct": 5.704,
+    "spot_hazard_bps": 62.7,
+    "avg_hazard_bps": 108.1,
+    "fair_par_spread_bps": 67.0,
+    "poisson_survival_pct": 94.74,
+    "poisson_cum_pd_pct": 5.26,
+    "cir_survival_pct": 94.377,
+    "cir_cum_pd_pct": 5.623,
     "expected_recovery_pct": 38.0,
     "lgd_95_pct": 93.8,
-    "expected_loss_m": 3.308,
-    "unexpected_loss_m": 14.833,
-    "tail_loss_99_m": 24.49,
-    "vasicek_pd_99_pct": 26.1
+    "expected_loss_m": 3.261,
+    "unexpected_loss_m": 14.731,
+    "tail_loss_99_m": 24.25,
+    "vasicek_pd_99_pct": 25.84
   },
   "term_structure": [
     {
       "tenor_years": 1.0,
-      "oas_bps": 39.4,
-      "forward_hazard_bps": 63.6,
-      "poisson_survival_pct": 99.366,
-      "poisson_cum_pd_pct": 0.634,
-      "cir_survival_pct": 99.207,
-      "cir_cum_pd_pct": 0.793,
-      "marginal_pd_pct": 0.634
+      "oas_bps": 38.9,
+      "forward_hazard_bps": 62.7,
+      "poisson_survival_pct": 99.375,
+      "poisson_cum_pd_pct": 0.625,
+      "cir_survival_pct": 99.219,
+      "cir_cum_pd_pct": 0.781,
+      "marginal_pd_pct": 0.625
     },
     {
       "tenor_years": 2.0,
-      "oas_bps": 49.0,
-      "forward_hazard_bps": 94.3,
-      "poisson_survival_pct": 98.433,
-      "poisson_cum_pd_pct": 1.567,
-      "cir_survival_pct": 98.17,
-      "cir_cum_pd_pct": 1.83,
-      "marginal_pd_pct": 0.933
+      "oas_bps": 48.2,
+      "forward_hazard_bps": 92.9,
+      "poisson_survival_pct": 98.456,
+      "poisson_cum_pd_pct": 1.544,
+      "cir_survival_pct": 98.197,
+      "cir_cum_pd_pct": 1.803,
+      "marginal_pd_pct": 0.919
     },
     {
       "tenor_years": 3.0,
-      "oas_bps": 57.1,
-      "forward_hazard_bps": 118.5,
-      "poisson_survival_pct": 97.274,
-      "poisson_cum_pd_pct": 2.726,
-      "cir_survival_pct": 96.971,
-      "cir_cum_pd_pct": 3.029,
-      "marginal_pd_pct": 1.159
+      "oas_bps": 56.3,
+      "forward_hazard_bps": 116.7,
+      "poisson_survival_pct": 97.314,
+      "poisson_cum_pd_pct": 2.686,
+      "cir_survival_pct": 97.014,
+      "cir_cum_pd_pct": 2.986,
+      "marginal_pd_pct": 1.142
     },
     {
       "tenor_years": 5.0,
-      "oas_bps": 68.0,
-      "forward_hazard_bps": 136.0,
-      "poisson_survival_pct": 94.664,
-      "poisson_cum_pd_pct": 5.336,
-      "cir_survival_pct": 94.296,
-      "cir_cum_pd_pct": 5.704,
-      "marginal_pd_pct": 2.61
+      "oas_bps": 67.0,
+      "forward_hazard_bps": 134.0,
+      "poisson_survival_pct": 94.74,
+      "poisson_cum_pd_pct": 5.26,
+      "cir_survival_pct": 94.377,
+      "cir_cum_pd_pct": 5.623,
+      "marginal_pd_pct": 2.573
     },
     {
       "tenor_years": 7.0,
-      "oas_bps": 77.5,
-      "forward_hazard_bps": 163.4,
-      "poisson_survival_pct": 91.62,
-      "poisson_cum_pd_pct": 8.38,
-      "cir_survival_pct": 91.462,
-      "cir_cum_pd_pct": 8.538,
-      "marginal_pd_pct": 3.044
+      "oas_bps": 76.4,
+      "forward_hazard_bps": 161.0,
+      "poisson_survival_pct": 91.738,
+      "poisson_cum_pd_pct": 8.262,
+      "cir_survival_pct": 91.582,
+      "cir_cum_pd_pct": 8.418,
+      "marginal_pd_pct": 3.002
     },
     {
       "tenor_years": 10.0,
-      "oas_bps": 85.7,
-      "forward_hazard_bps": 168.9,
-      "poisson_survival_pct": 87.093,
-      "poisson_cum_pd_pct": 12.907,
-      "cir_survival_pct": 87.185,
-      "cir_cum_pd_pct": 12.815,
-      "marginal_pd_pct": 4.527
+      "oas_bps": 84.4,
+      "forward_hazard_bps": 166.4,
+      "poisson_survival_pct": 87.27,
+      "poisson_cum_pd_pct": 12.73,
+      "cir_survival_pct": 87.361,
+      "cir_cum_pd_pct": 12.639,
+      "marginal_pd_pct": 4.468
     }
   ],
   "migration": {
@@ -310,21 +310,21 @@
   },
   "market_context": {
     "source": "FRED_ICE_BOFA_OAS",
-    "as_of_date": "2026-12-28",
+    "as_of_date": "2026-12-29",
     "treasury_pct": {
       "1Y": 4.75,
       "2Y": 4.85,
-      "5Y": 4.87,
-      "10Y": 5.04
+      "5Y": 4.89,
+      "10Y": 5.07
     },
     "all_tier_oas_bps": {
       "AAA": 46.0,
-      "AA": 68.0,
+      "AA": 67.0,
       "A": 79.0,
       "BBB": 121.0,
-      "BB": 205.0,
-      "B": 393.0,
-      "CCC": 1339.0
+      "BB": 204.0,
+      "B": 391.0,
+      "CCC": 1335.0
     }
   },
   "params": {

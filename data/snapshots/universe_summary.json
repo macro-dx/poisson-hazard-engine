@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T03:05:31.876975+00:00",
+  "generated_at": "2027-01-01T03:15:33.845872+00:00",
   "source": "FRED_ICE_BOFA_OAS",
   "issuers": [
     {
@@ -8,33 +8,18 @@
       "etf": "XLP",
       "sector": "Consumer Staples",
       "rating": "AA",
-      "oas_bps": 63.0,
-      "avg_hazard_bps": 101.6,
-      "poisson_cum_pd_pct": 4.954,
-      "cir_cum_pd_pct": 5.296,
+      "oas_bps": 64.0,
+      "avg_hazard_bps": 103.2,
+      "poisson_cum_pd_pct": 5.03,
+      "cir_cum_pd_pct": 5.378,
       "downgrade_pct": 34.57,
       "fallen_angel_pct": 2.12,
-      "expected_loss_m": 3.071,
-      "tail_loss_99_m": 23.27
+      "expected_loss_m": 3.119,
+      "tail_loss_99_m": 23.51
     },
     {
       "id": "COST",
       "name": "Costco Wholesale Corp.",
-      "etf": "XLP",
-      "sector": "Consumer Staples",
-      "rating": "AA",
-      "oas_bps": 61.0,
-      "avg_hazard_bps": 98.4,
-      "poisson_cum_pd_pct": 4.8,
-      "cir_cum_pd_pct": 5.132,
-      "downgrade_pct": 34.57,
-      "fallen_angel_pct": 2.12,
-      "expected_loss_m": 2.976,
-      "tail_loss_99_m": 22.77
-    },
-    {
-      "id": "PG",
-      "name": "Procter & Gamble Co.",
       "etf": "XLP",
       "sector": "Consumer Staples",
       "rating": "AA",
@@ -46,6 +31,21 @@
       "fallen_angel_pct": 2.12,
       "expected_loss_m": 3.024,
       "tail_loss_99_m": 23.02
+    },
+    {
+      "id": "PG",
+      "name": "Procter & Gamble Co.",
+      "etf": "XLP",
+      "sector": "Consumer Staples",
+      "rating": "AA",
+      "oas_bps": 63.0,
+      "avg_hazard_bps": 101.6,
+      "poisson_cum_pd_pct": 4.954,
+      "cir_cum_pd_pct": 5.296,
+      "downgrade_pct": 34.57,
+      "fallen_angel_pct": 2.12,
+      "expected_loss_m": 3.071,
+      "tail_loss_99_m": 23.27
     },
     {
       "id": "KO",
@@ -246,14 +246,14 @@
       "id": "AA",
       "name": "US Corporate AA Cohort",
       "rating": "AA",
-      "oas_bps": 67.0,
-      "avg_hazard_bps": 108.1,
-      "poisson_cum_pd_pct": 5.26,
-      "cir_cum_pd_pct": 5.623,
+      "oas_bps": 68.0,
+      "avg_hazard_bps": 109.7,
+      "poisson_cum_pd_pct": 5.336,
+      "cir_cum_pd_pct": 5.704,
       "downgrade_pct": 34.57,
       "fallen_angel_pct": 2.12,
-      "expected_loss_m": 3.261,
-      "tail_loss_99_m": 24.25
+      "expected_loss_m": 3.308,
+      "tail_loss_99_m": 24.49
     },
     {
       "id": "A",
@@ -285,40 +285,40 @@
       "id": "BB",
       "name": "US Corporate BB Cohort",
       "rating": "BB",
-      "oas_bps": 204.0,
-      "avg_hazard_bps": 329.0,
-      "poisson_cum_pd_pct": 15.17,
-      "cir_cum_pd_pct": 15.414,
+      "oas_bps": 209.0,
+      "avg_hazard_bps": 337.1,
+      "poisson_cum_pd_pct": 15.511,
+      "cir_cum_pd_pct": 15.761,
       "downgrade_pct": 33.82,
       "fallen_angel_pct": 0.0,
-      "expected_loss_m": 9.405,
-      "tail_loss_99_m": 47.38
+      "expected_loss_m": 9.617,
+      "tail_loss_99_m": 47.98
     },
     {
       "id": "B",
       "name": "US Corporate B Cohort",
       "rating": "B",
-      "oas_bps": 391.0,
-      "avg_hazard_bps": 630.6,
-      "poisson_cum_pd_pct": 27.045,
-      "cir_cum_pd_pct": 27.107,
+      "oas_bps": 397.0,
+      "avg_hazard_bps": 640.3,
+      "poisson_cum_pd_pct": 27.397,
+      "cir_cum_pd_pct": 27.46,
       "downgrade_pct": 31.33,
       "fallen_angel_pct": 0.0,
-      "expected_loss_m": 16.768,
-      "tail_loss_99_m": 64.2
+      "expected_loss_m": 16.986,
+      "tail_loss_99_m": 64.59
     },
     {
       "id": "CCC",
       "name": "US Corporate CCC Cohort",
       "rating": "CCC",
-      "oas_bps": 1335.0,
-      "avg_hazard_bps": 2153.2,
-      "poisson_cum_pd_pct": 65.925,
-      "cir_cum_pd_pct": 65.903,
+      "oas_bps": 1344.0,
+      "avg_hazard_bps": 2167.7,
+      "poisson_cum_pd_pct": 66.172,
+      "cir_cum_pd_pct": 66.15,
       "downgrade_pct": 54.13,
       "fallen_angel_pct": 0.0,
-      "expected_loss_m": 40.874,
-      "tail_loss_99_m": 88.91
+      "expected_loss_m": 41.026,
+      "tail_loss_99_m": 88.98
     }
   ]
 }
